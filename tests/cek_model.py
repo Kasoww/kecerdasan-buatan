@@ -33,8 +33,8 @@ sama = 0
 contoh = df.sample(30, random_state=1)
 for _, baris in contoh.iterrows():
     skor = [baris[f"T{i}"] for i in range(1, 6)]
-    luar = str(model_luar.predict(pd.DataFrame([skor], columns=adaptasi.FITUR))[0])
-    if adaptasi.prediksi_kategori(model, skor) == luar:
+    luar = model_luar.predict(pd.DataFrame([skor], columns=adaptasi.FITUR))[0]
+    if adaptasi.prediksi(model, skor) == (str(luar[0]), str(luar[1])):
         sama += 1
 cek("U7 keluaran aplikasi sama dengan skrip pembanding (30 sampel)", sama == 30, f"{sama}/30")
 
@@ -46,6 +46,22 @@ cek("U8 topik skor terendah (T3) pertama dan jadi prioritas",
     urut == [3, 4, 2, 1, 5] and r["topik_prioritas"] == 3, f"urutan {urut}, kategori {r['kategori']}")
 cek("Status per topik sesuai ambang 75 dan 60",
     [u["status"] for u in r["urutan"]] == ["Ulang materi", "Latihan tambahan", "Pengayaan", "Pengayaan", "Pengayaan"])
+# Pola penguasaan dari model menentukan topik prioritas
+r = adaptasi.rekomendasi_awal(model, [88, 88, 40, 70, 88])
+cek("Pola lemah exposure -> prioritas topik 3",
+    r["pola"] == "lemah_exposure" and r["topik_prioritas"] == 3, f"pola {r['pola']}")
+r = adaptasi.rekomendasi_awal(model, [88, 88, 88, 70, 35])
+cek("Pola lemah komposisi -> prioritas topik 5",
+    r["pola"] == "lemah_komposisi" and r["topik_prioritas"] == 5, f"pola {r['pola']}")
+r = adaptasi.rekomendasi_awal(model, [40, 45, 88, 88, 88])
+cek("Pola lemah dasar -> prioritas topik 1",
+    r["pola"] == "lemah_dasar" and r["topik_prioritas"] == 1, f"pola {r['pola']}")
+
+# Prioritas dipilih dari kandidat milik pola, lalu diletakkan paling awal
+r = adaptasi.susun_rekomendasi([50, 80, 60, 70, 90], "Sedang", "lemah_exposure")
+cek("Prioritas = terendah di antara topik kandidat pola, tampil paling awal",
+    r["topik_prioritas"] == 3 and [u["topik"] for u in r["urutan"]] == [3, 1, 4, 2, 5],
+    f"urutan {[u['topik'] for u in r['urutan']]}")
 
 # Skor sama: topik bernomor kecil lebih dulu
 r = adaptasi.susun_rekomendasi([70, 60, 60, 80, 90], "Sedang")

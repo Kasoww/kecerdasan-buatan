@@ -28,6 +28,14 @@ JALUR_AWAL = {
 # Kategori model menentukan tingkat kesulitan materi berikutnya
 TINGKAT_MATERI = {"Tinggi": "lanjutan", "Sedang": "standar", "Rendah": "dasar"}
 
+# Pola penguasaan keluaran model: nama tampilan dan topik yang menjadi kandidat prioritas
+POLA_INFO = {
+    "seimbang": {"nama": "Seimbang di semua topik", "topik": [1, 2, 3, 4, 5]},
+    "lemah_dasar": {"nama": "Lemah pada dasar fotografi dan kamera", "topik": [1, 2]},
+    "lemah_exposure": {"nama": "Lemah pada exposure dan fokus", "topik": [3, 4]},
+    "lemah_komposisi": {"nama": "Lemah pada fokus dan komposisi", "topik": [4, 5]},
+}
+
 TINDAK_LANJUT = {
     "Pengayaan": "Lanjut ke topik berikutnya dengan soal pengayaan.",
     "Latihan tambahan": "Latihan tambahan pada topik yang sama.",
@@ -49,11 +57,17 @@ def validasi_skor(skor):
     return [float(s) for s in skor]
 
 
-def prediksi_kategori(model, skor):
-    """Skor 5 topik (urutan T1..T5) -> kategori Tinggi/Sedang/Rendah dari model."""
+def prediksi(model, skor):
+    """Skor 5 topik (urutan T1..T5) -> (kategori, pola) dari satu model Decision Tree dua keluaran."""
     skor = validasi_skor(skor)
     x = pd.DataFrame([skor], columns=FITUR)
-    return str(model.predict(x)[0])
+    hasil = model.predict(x)[0]
+    return str(hasil[0]), str(hasil[1])
+
+
+def prediksi_kategori(model, skor):
+    """Hanya kategori kemampuan dari model."""
+    return prediksi(model, skor)[0]
 
 
 def status_topik(skor):
@@ -65,14 +79,21 @@ def status_topik(skor):
     return "Ulang materi"
 
 
-def susun_rekomendasi(skor, kategori):
-    """Menyusun rekomendasi dari 5 skor topik dan kategori model.
+def susun_rekomendasi(skor, kategori, pola="seimbang"):
+    """Menyusun rekomendasi dari 5 skor topik serta kategori dan pola dari model.
 
-    Urutan belajar: skor terendah dulu, bila sama maka topik bernomor lebih kecil.
-    Topik prioritas = topik pertama, hanya bila skornya belum masuk Pengayaan.
+    Topik prioritas = topik berskor terendah di antara topik kandidat milik pola
+    (bila sama, nomor lebih kecil), dan hanya bila skornya belum masuk Pengayaan.
+    Urutan belajar: topik prioritas dulu, lalu sisanya dari skor terendah ke tertinggi.
     """
     skor = validasi_skor(skor)
+    kandidat = POLA_INFO[pola]["topik"]
+    terlemah = min(kandidat, key=lambda t: (skor[t - 1], t))
+    prioritas = terlemah if status_topik(skor[terlemah - 1]) != "Pengayaan" else None
     urut = sorted(range(1, 6), key=lambda t: (skor[t - 1], t))
+    if prioritas is not None:
+        urut.remove(prioritas)
+        urut.insert(0, prioritas)
     urutan = []
     for t in urut:
         st = status_topik(skor[t - 1])
@@ -83,9 +104,10 @@ def susun_rekomendasi(skor, kategori):
             "status": st,
             "tindak_lanjut": TINDAK_LANJUT[st],
         })
-    prioritas = urutan[0]["topik"] if urutan[0]["status"] != "Pengayaan" else None
     return {
         "kategori": kategori,
+        "pola": pola,
+        "nama_pola": POLA_INFO[pola]["nama"],
         "jalur_awal": JALUR_AWAL[kategori],
         "tingkat_materi": TINGKAT_MATERI[kategori],
         "topik_prioritas": prioritas,
@@ -94,9 +116,9 @@ def susun_rekomendasi(skor, kategori):
 
 
 def rekomendasi_awal(model, skor_diagnostik):
-    """Tahap 1: kuis diagnostik -> kategori (model) -> rekomendasi."""
-    kategori = prediksi_kategori(model, skor_diagnostik)
-    return susun_rekomendasi(skor_diagnostik, kategori)
+    """Tahap 1: kuis diagnostik -> kategori dan pola (model) -> rekomendasi."""
+    kategori, pola = prediksi(model, skor_diagnostik)
+    return susun_rekomendasi(skor_diagnostik, kategori, pola)
 
 
 def perbarui_setelah_kuis_topik(model, skor_saat_ini, topik, skor_kuis):
@@ -109,8 +131,8 @@ def perbarui_setelah_kuis_topik(model, skor_saat_ini, topik, skor_kuis):
         raise ValueError("Nomor topik harus 1 sampai 5.")
     skor_baru = validasi_skor(skor_saat_ini)
     skor_baru[topik - 1] = float(validasi_skor([skor_kuis] * 5)[0])
-    kategori = prediksi_kategori(model, skor_baru)
-    hasil = susun_rekomendasi(skor_baru, kategori)
+    kategori, pola = prediksi(model, skor_baru)
+    hasil = susun_rekomendasi(skor_baru, kategori, pola)
     hasil["skor"] = skor_baru
     hasil["status_topik_dikerjakan"] = status_topik(skor_kuis)
     return hasil
