@@ -4,7 +4,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE))
-from tests import soal  # noqa: E402
+from utils import soal  # noqa: E402
 
 df = soal.muat_bank()
 masalah = []
