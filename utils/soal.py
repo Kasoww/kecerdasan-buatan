@@ -6,10 +6,19 @@ import pandas as pd
 BASE = Path(__file__).resolve().parent.parent
 SOAL_PATH = BASE / "data" / "bank_soal_fotografi.csv"
 KOLOM = ["id", "jenis", "topik", "pertanyaan", "opsi_a", "opsi_b", "opsi_c", "opsi_d", "kunci", "penjelasan"]
+# Nama kolom pada berkas soal dari tim materi -> nama kolom yang dipakai aplikasi
+PEMETAAN = {"topik_no": "topik", "soal": "pertanyaan", "pembahasan": "penjelasan"}
+
+
+def _samakan_kolom(df):
+    if "topik_no" in df.columns:  # kolom 'topik' berisi nama topik, nomornya ada di 'topik_no'
+        df = df.rename(columns={"topik": "nama_topik"})
+    return df.rename(columns=PEMETAAN)
 
 
 def muat_bank(path=SOAL_PATH):
-    df = pd.read_csv(path, dtype=str).fillna("")
+    df = pd.read_csv(path, dtype=str, encoding="utf-8-sig").fillna("")
+    df = _samakan_kolom(df)
     for k in KOLOM:
         if k not in df.columns:
             raise ValueError(f"Kolom '{k}' tidak ada di bank soal.")

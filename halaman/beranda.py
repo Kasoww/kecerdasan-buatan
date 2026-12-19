@@ -16,6 +16,27 @@ DESKRIPSI = {
     5: "Simetri, asimetri, posisi objek",
 }
 
+# Ilustrasi lensa (SVG langsung, tanpa berkas gambar)
+CHIP = (
+    '<rect x="{x}" y="{y}" width="{w}" height="28" rx="14" fill="#FFFFFF" stroke="#E5E7EB"/>'
+    '<text x="{tx}" y="{ty}" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" '
+    'font-weight="600" fill="#1A1D21">{teks}</text>'
+)
+LENSA_SVG = (
+    '<svg viewBox="0 0 360 330" xmlns="http://www.w3.org/2000/svg" '
+    'style="width:100%;max-width:340px;display:block;margin:auto">'
+    '<circle cx="180" cy="165" r="150" fill="#14181C"/>'
+    '<circle cx="180" cy="165" r="122" fill="none" stroke="#F5A63A" stroke-width="5"/>'
+    '<circle cx="180" cy="165" r="92" fill="#242A31"/>'
+    '<circle cx="180" cy="165" r="56" fill="#14181C"/>'
+    '<circle cx="180" cy="165" r="26" fill="#F5A63A"/>'
+    '<circle cx="171" cy="156" r="7" fill="#FFFFFF"/>'
+    + CHIP.format(x=38, y=52, w=62, tx=69, ty=71, teks="f/2.8")
+    + CHIP.format(x=262, y=104, w=72, tx=298, ty=123, teks="1/1000")
+    + CHIP.format(x=72, y=262, w=78, tx=111, ty=281, teks="ISO 100")
+    + "</svg>"
+)
+
 with st.container(border=True, key="hero"):
     kiri, kanan = st.columns([3, 2], vertical_alignment="center")
     with kiri:
@@ -40,8 +61,10 @@ with st.container(border=True, key="hero"):
         st.caption("Kuis mencakup 5 topik. Hasilnya menentukan jalur belajar awalmu.")
     with kanan:
         gambar = BASE / "assets" / "lensa.png"
-        if gambar.exists():
+        if gambar.exists():  # bila nanti ada ekspor dari Figma, gambar itu yang dipakai
             st.image(str(gambar))
+        else:
+            st.markdown(LENSA_SVG, unsafe_allow_html=True)
 
 st.markdown("### Lima topik yang akan dipelajari")
 for t, kolom in zip(range(1, 6), st.columns(5)):

@@ -87,7 +87,7 @@ with kolom_soal:
             "Pilih satu jawaban",
             huruf,
             index=huruf.index(tersimpan) if tersimpan in huruf else None,
-            format_func=lambda h: f"{h}. {opsi[h]}",
+            format_func=lambda h: f"**{h}.**  {opsi[h]}",
             key=f"radio_{baris['id']}",
             label_visibility="collapsed",
         )
@@ -136,8 +136,8 @@ for i, sid in enumerate(soal_df["id"]):
     else:
         bg, fg, garis = "#FFFFFF", "#6B7280", "#D1D5DB"
     aturan.append(
-        f".st-key-nav_{i} button {{border-radius:50%;width:40px;height:40px;min-height:40px;padding:0;"
-        f"background:{bg};border:1.5px solid {garis};}}"
+        f".st-key-nav_{i} button {{border-radius:50% !important;width:36px;height:36px;min-height:36px;padding:0;"
+        f"background:{bg} !important;border:1.5px solid {garis} !important;}}"
         f".st-key-nav_{i} button p {{color:{fg} !important;font-weight:600;}}"
     )
 st.markdown("<style>" + "".join(aturan) + "</style>", unsafe_allow_html=True)
