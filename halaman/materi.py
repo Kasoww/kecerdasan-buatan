@@ -107,7 +107,7 @@ with kolom_isi:
             if not data[bagian]:
                 continue
             with st.expander(JUDUL[bagian], expanded=buka):
-                st.markdown(data[bagian])
+                st.markdown(data[bagian], unsafe_allow_html=True)
                 for html in ilustrasi.visual(aktif, bagian):
                     st.markdown(html, unsafe_allow_html=True)
         if aktif == 3:
