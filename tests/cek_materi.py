@@ -70,3 +70,13 @@ assert any("Topik 1 dari 5" in m.value for m in at.markdown)
 [b for b in at.button if b.label.startswith("3. ")][0].click().run()
 assert any("Topik 3 dari 5" in m.value for m in at.markdown)
 print("LULUS Tombol topik sebelumnya dan daftar topik berpindah dengan benar")
+
+# 4. Tabel Word menjadi HTML berlabel (dipakai tampilan kartu di ponsel)
+tabel_topik = {n: d["inti"] + d["dasar"] for n, d in materi.items()}
+assert '<table class="tabel-materi">' in tabel_topik[1] and 'data-label="Contoh"' in tabel_topik[1]
+assert 'data-label="Fungsi"' in tabel_topik[2] and 'data-label="Kesan"' in tabel_topik[5]
+assert sum(t.count("<table") for t in tabel_topik.values()) == 6
+print("LULUS Tabel materi: enam tabel Word berubah menjadi HTML berlabel untuk tampilan kartu di ponsel")
+at = buka(topik=1)
+assert any("tabel-materi" in m.value for m in at.markdown)
+print("LULUS Tabel tampil di halaman Materi topik 1")
