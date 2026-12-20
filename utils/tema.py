@@ -77,6 +77,7 @@ button[kind="secondary"] p {{ color: {WARNA['teks']}; font-weight: 600; }}
 [data-testid="stMarkdownContainer"] th {{ background: #FBF9F5; text-align: left; padding: 8px 10px; }}
 [data-testid="stMarkdownContainer"] td {{ padding: 8px 10px; }}
 [data-testid="stMarkdownContainer"] tr:nth-child(even) td {{ background: #FBF9F5; }}
+[data-testid="stExpander"] table th, [data-testid="stExpander"] table td {{ overflow-wrap: anywhere; vertical-align: top; }}
 
 /* Sidebar */
 section[data-testid="stSidebar"] {{ background: {WARNA['sidebar']}; will-change: transform; }}
@@ -125,6 +126,8 @@ section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {{ gap: 0.35rem
     .block-container {{ padding-left: 1rem !important; padding-right: 1rem !important; padding-top: 1.2rem !important; }}
     h1 {{ font-size: 1.6rem !important; }}
     h2 {{ font-size: 1.35rem !important; }}
+    [data-testid="stExpander"] table {{ font-size: 0.82rem; }}
+    [data-testid="stExpander"] table th, [data-testid="stExpander"] table td {{ padding: 6px 6px; }}
     .kisi {{ grid-template-columns: repeat(2, 1fr); }}
     .kisi[style*="--k:3"] {{ grid-template-columns: 1fr; }}
     .langkah-baris {{ flex-direction: column; }}
