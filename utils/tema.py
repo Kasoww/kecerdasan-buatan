@@ -109,6 +109,27 @@ section[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {{ gap: 0.35rem
 .langkah-gelap small {{ color:#D1D5DB; }}
 .langkah-terang {{ background:{WARNA['kartu']}; border:1px solid {WARNA['garis']}; border-radius:14px; padding:14px 16px; }}
 .langkah-terang small {{ color:{WARNA['teks_redup']}; }}
+
+/* Grid kartu dan baris langkah pada materi */
+.kisi {{ display: grid; grid-template-columns: repeat(var(--k), 1fr); gap: 10px; }}
+.langkah-baris {{ display: flex; gap: 8px; align-items: stretch; }}
+
+/* Panel navigasi soal tetap satu baris lima nomor, juga di ponsel */
+.st-key-kuis_nav [data-testid="stHorizontalBlock"] {{ flex-wrap: nowrap !important; }}
+.st-key-kuis_nav [data-testid="stColumn"], .st-key-kuis_nav [data-testid="column"] {{
+    min-width: 0 !important; flex: 1 1 0 !important; width: auto !important;
+}}
+
+/* Tampilan ponsel */
+@media (max-width: 640px) {{
+    .block-container {{ padding-left: 1rem !important; padding-right: 1rem !important; padding-top: 1.2rem !important; }}
+    h1 {{ font-size: 1.6rem !important; }}
+    h2 {{ font-size: 1.35rem !important; }}
+    .kisi {{ grid-template-columns: repeat(2, 1fr); }}
+    .kisi[style*="--k:3"] {{ grid-template-columns: 1fr; }}
+    .langkah-baris {{ flex-direction: column; }}
+    .langkah-baris .panah {{ transform: rotate(90deg); }}
+}}
 </style>
 """
 
