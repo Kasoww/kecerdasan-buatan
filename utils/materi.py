@@ -1,4 +1,5 @@
 """Membaca materi dari berkas Word (docx) tim materi, lalu mengubahnya menjadi teks Markdown."""
+import html
 import re
 from pathlib import Path
 
@@ -36,6 +37,7 @@ def _md_paragraf(p):
             kelompok.append([ciri, r.text])
     hasil = ""
     for (tebal, miring), teks in kelompok:
+        teks = html.escape(teks, quote=False)
         if tebal and miring:
             teks = _tandai(teks, "***")
         elif tebal:
@@ -47,12 +49,15 @@ def _md_paragraf(p):
 
 
 def _md_tabel(t):
-    baris = [[c.text.replace("\n", " ").replace("|", "/").strip() for c in r.cells] for r in t.rows]
+    """Tabel Word menjadi tabel HTML berlabel. Di ponsel, CSS menampilkan tiap baris sebagai kartu."""
+    baris = [[html.escape(c.text.replace("\n", " ").strip()) for c in r.cells] for r in t.rows]
     if not baris:
         return ""
-    md = ["| " + " | ".join(baris[0]) + " |", "| " + " | ".join("---" for _ in baris[0]) + " |"]
-    md += ["| " + " | ".join(b) + " |" for b in baris[1:]]
-    return "\n".join(md)
+    kepala = baris[0]
+    teks = '<table class="tabel-materi"><thead><tr>' + "".join(f"<th>{c}</th>" for c in kepala) + "</tr></thead><tbody>"
+    for b in baris[1:]:
+        teks += "<tr>" + "".join(f'<td data-label="{kepala[i]}">{c}</td>' for i, c in enumerate(b)) + "</tr>"
+    return teks + "</tbody></table>"
 
 
 def baca_materi(path=MATERI_PATH):
