@@ -40,7 +40,7 @@ def _kartu_grid(item, kolom):
         f'<div style="color:{REDUP};font-size:0.85rem;line-height:1.4">{isi}</div></div>'
         for ikon, judul, isi, w in item
     )
-    return f'<div style="display:grid;grid-template-columns:repeat({kolom},1fr);gap:10px">{sel}</div>'
+    return f'<div class="kisi" style="--k:{kolom}">{sel}</div>'
 
 
 # ---------- topik 1 ----------
@@ -181,8 +181,8 @@ def urutan_langkah():
             f'<div style="font-size:0.88rem">{teks}</div></div>'
         )
         if i < len(langkah):
-            sel += f'<div style="align-self:center;color:{AKSEN};font-weight:700;font-size:1.3rem">→</div>'
-    return _bungkus("Urutan mengambil gambar", f'<div style="display:flex;gap:8px;align-items:stretch">{sel}</div>')
+            sel += f'<div class="panah" style="align-self:center;color:{AKSEN};font-weight:700;font-size:1.3rem">→</div>'
+    return _bungkus("Urutan mengambil gambar", f'<div class="langkah-baris">{sel}</div>')
 
 
 def arah_cahaya():

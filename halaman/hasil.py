@@ -88,9 +88,9 @@ for t in range(1, 6):
         f'<td style="padding:14px 10px;border-radius:0 10px 10px 0">{lencana_status(u["status"])}</td></tr>'
     )
 st.markdown(
-    '<div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:16px;padding:18px 20px;margin-top:14px">'
+    '<div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:16px;padding:18px 20px;margin-top:14px;overflow-x:auto">'
     '<div style="font-weight:700;font-size:1.05rem;margin-bottom:6px">Skor per topik</div>'
-    '<table style="width:100%;border-collapse:separate;border-spacing:0 4px">'
+    '<table style="width:100%;min-width:520px;border-collapse:separate;border-spacing:0 4px">'
     '<tr style="color:#6B7280;font-size:0.8rem"><th style="text-align:left;padding:4px 10px">Topik</th>'
     '<th style="text-align:left;padding:4px 10px">Skor</th><th style="text-align:left;padding:4px 10px">Penguasaan</th>'
     f'<th style="text-align:left;padding:4px 10px">Status</th></tr>{baris_html}</table></div>',
