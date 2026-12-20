@@ -18,7 +18,7 @@ def kartu(label, lencana, judul, isi, gelap=False, ukuran="2rem"):
     redup = "#D1D5DB" if gelap else "#6B7280"
     warna_lencana = "background:#2A3038;color:#F5A63A" if gelap else "background:#FDEBCB;color:#8A5A00"
     return (
-        f'<div style="background:{latar};border:1px solid #E5E7EB;border-radius:16px;padding:18px 20px;height:100%">'
+        f'<div style="background:{latar};border:1px solid #E5E7EB;border-radius:16px;padding:18px 20px;min-height:11rem;box-sizing:border-box">'
         f'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">'
         f'<span style="color:{redup};font-size:0.85rem">{label}</span>'
         f'<span style="{warna_lencana};padding:2px 10px;border-radius:999px;font-size:0.7rem;font-weight:600">{lencana}</span></div>'
@@ -56,7 +56,7 @@ st.caption(f"Skor tiap topik dan keluaran model AI untuk {st.session_state['nama
 c1, c2, c3 = st.columns(3)
 c1.markdown(kartu("Kategori kemampuan", "Decision Tree", hasil["kategori"], hasil["jalur_awal"]), unsafe_allow_html=True)
 if hasil["pola"] == "seimbang":
-    isi_pola = "Tidak ada topik yang menonjol lemah dibanding topik lain."
+    isi_pola = "Tidak ada kelompok topik yang menonjol lemah. Lihat skor tiap topik pada tabel di bawah."
 else:
     isi_pola = "Perlu perhatian pada " + " dan ".join(f"topik {t}" for t in kandidat) + "."
 c2.markdown(kartu("Pola penguasaan topik", "Decision Tree", hasil["nama_pola"], isi_pola, ukuran="1.4rem"), unsafe_allow_html=True)

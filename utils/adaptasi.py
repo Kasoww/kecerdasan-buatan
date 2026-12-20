@@ -30,7 +30,7 @@ TINGKAT_MATERI = {"Tinggi": "lanjutan", "Sedang": "standar", "Rendah": "dasar"}
 
 # Pola penguasaan keluaran model: nama tampilan dan topik yang menjadi kandidat prioritas
 POLA_INFO = {
-    "seimbang": {"nama": "Seimbang di semua topik", "topik": [1, 2, 3, 4, 5]},
+    "seimbang": {"nama": "Tidak ada pola lemah yang menonjol", "topik": [1, 2, 3, 4, 5]},
     "lemah_dasar": {"nama": "Lemah pada dasar fotografi dan kamera", "topik": [1, 2]},
     "lemah_exposure": {"nama": "Lemah pada exposure dan fokus", "topik": [3, 4]},
     "lemah_komposisi": {"nama": "Lemah pada fokus dan komposisi", "topik": [4, 5]},

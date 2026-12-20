@@ -12,7 +12,7 @@ DESKRIPSI = {
     1: "Cahaya, lensa, dan sensor",
     2: "Jenis, bagian, dan fungsi",
     3: "Aperture, shutter speed, ISO",
-    4: "Ketajaman dan karakter cahaya",
+    4: "Autofokus, fokus manual, dan arah cahaya",
     5: "Simetri, asimetri, posisi objek",
 }
 

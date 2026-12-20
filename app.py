@@ -1,10 +1,11 @@
 """Titik masuk aplikasi FotoAdaptif. Jalankan: streamlit run app.py"""
 import streamlit as st
+from utils.konfigurasi import IKON_TAB, JUDUL_TAB
 
 from utils.state import init_state
 from utils.tema import bangun_sidebar, terapkan_tema
 
-st.set_page_config(page_title="FotoAdaptif", page_icon="📷", layout="wide")
+st.set_page_config(page_title=JUDUL_TAB, page_icon=IKON_TAB, layout="wide")
 init_state()
 terapkan_tema()
 

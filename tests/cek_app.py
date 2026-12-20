@@ -37,5 +37,5 @@ menu = [b.label for b in at.sidebar.button]
 assert menu == ["Beranda", "Materi", "Kuis", "Hasil Evaluasi", "Rekomendasi"], menu
 print("LULUS Sidebar berisi lima menu dengan urutan yang benar")
 [b for b in at.sidebar.button if b.label == "Materi"][0].click().run()
-assert any(t.value.startswith("Materi") for t in at.title)
+assert any(t.value.startswith("Modul") for t in at.title)
 print("LULUS Menu Materi membuka halaman Materi")

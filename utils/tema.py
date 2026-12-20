@@ -1,5 +1,6 @@
 """Tema tampilan (CSS) mengikuti desain Figma. Sesuaikan kode hex dengan Inspect di Figma."""
 import streamlit as st
+from utils.konfigurasi import NAMA_APLIKASI, SUBJUDUL
 
 WARNA = {
     "sidebar": "#14181C",
@@ -26,7 +27,9 @@ CSS = f"""
 .block-container {{ padding-top: 2.2rem !important; padding-bottom: 2rem; }}
 header[data-testid="stHeader"] {{ background: transparent; }}
 h1 {{ font-size: 2rem !important; font-weight: 700 !important; letter-spacing: -0.01em; padding: 0.2rem 0 0.3rem 0 !important; }}
+h2 {{ font-size: 1.7rem !important; font-weight: 700 !important; letter-spacing: -0.01em; }}
 h3 {{ font-size: 1.3rem !important; font-weight: 700 !important; }}
+
 
 /* Kartu berlatar putih */
 div[data-testid="stVerticalBlockBorderWrapper"],
@@ -41,20 +44,39 @@ button[kind="primary"] {{
 }}
 button[kind="primary"]:hover:not(:disabled) {{ background: {WARNA['aksen_gelap']}; border-color: {WARNA['aksen_gelap']}; }}
 button[kind="primary"] p {{ color: {WARNA['gelap']} !important; font-weight: 600; }}
+button[kind="primary"]:disabled {{ background: #F9DDB0 !important; border-color: #F9DDB0 !important; opacity: 1; }}
+button[kind="primary"]:disabled p {{ color: #9A7B4F !important; }}
+h4 {{ font-size: 1.25rem !important; font-weight: 600 !important; }}
 button[kind="secondary"] {{
     background: #FFFFFF; border: 1.5px solid #D1D5DB; border-radius: 10px;
 }}
 button[kind="secondary"] p {{ color: {WARNA['teks']}; font-weight: 600; }}
 
 /* Pilihan jawaban sebagai kartu */
-[class*="st-key-radio_"] div[role="radiogroup"] {{ gap: 10px; }}
-[class*="st-key-radio_"] div[role="radiogroup"] > label {{
-    width: 100%; border: 1px solid {WARNA['garis']}; border-radius: 12px;
+[data-testid="stElementContainer"]:has([data-testid="stRadio"]),
+[data-testid="stRadio"],
+[data-testid="stRadio"] > div,
+[data-testid="stRadio"] div:has(> div[role="radiogroup"]),
+[data-testid="stRadio"] div[role="radiogroup"] {{ width: 100% !important; }}
+[data-testid="stRadio"] div[role="radiogroup"] {{ gap: 10px; align-items: stretch; }}
+[data-testid="stRadio"] div[role="radiogroup"] label {{
+    width: 100% !important; box-sizing: border-box; border: 1px solid {WARNA['garis']}; border-radius: 12px;
     padding: 14px 16px; background: {WARNA['kartu_redup']}; margin: 0;
 }}
-[class*="st-key-radio_"] div[role="radiogroup"] > label:has(input:checked) {{
+[data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked) {{
     background: {WARNA['aksen_muda']}; border-color: {WARNA['aksen']};
 }}
+
+/* Tabel buatan sendiri tanpa garis bawaan */
+[data-testid="stMarkdownContainer"] table,
+[data-testid="stMarkdownContainer"] th,
+[data-testid="stMarkdownContainer"] td {{ border: none !important; }}
+
+/* Tabel materi */
+[data-testid="stMarkdownContainer"] table {{ width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.92rem; }}
+[data-testid="stMarkdownContainer"] th {{ background: #FBF9F5; text-align: left; padding: 8px 10px; }}
+[data-testid="stMarkdownContainer"] td {{ padding: 8px 10px; }}
+[data-testid="stMarkdownContainer"] tr:nth-child(even) td {{ background: #FBF9F5; }}
 
 /* Sidebar */
 section[data-testid="stSidebar"] {{ background: {WARNA['sidebar']}; will-change: transform; }}
@@ -101,7 +123,7 @@ def bangun_sidebar(daftar_halaman, halaman_aktif, nama_siswa):
     with st.sidebar:
         st.markdown(
             '<div class="merek"><div class="logo"><span></span></div>'
-            '<div><b>FotoAdaptif</b><small>Dasar Fotografi · SMK 11</small></div></div>',
+            f'<div><b>{NAMA_APLIKASI}</b><small>{SUBJUDUL}</small></div></div>',
             unsafe_allow_html=True,
         )
         for i, h in enumerate(daftar_halaman):
