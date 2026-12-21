@@ -1,4 +1,17 @@
 """Uji alur adaptasi penuh: Rekomendasi dan kuis topik. Jalankan: python tests/cek_alur.py"""
+import logging
+
+logging.disable(logging.WARNING)
+
+import streamlit as st
+# Import modul aplikasi lainnya di bawah sini
+
+import logging
+
+logging.getLogger(
+    "streamlit.runtime.scriptrunner_utils.script_run_context"
+).setLevel(logging.ERROR)
+
 import sys
 from pathlib import Path
 
