@@ -1,4 +1,11 @@
 """Pengujian mesin aturan dan model (U5, U6, U7, U8, U10, U11). Jalankan: python tests/cek_model.py"""
+import logging
+
+logging.disable(logging.WARNING)
+
+import streamlit as st
+# Import modul aplikasi lainnya di bawah sini
+
 import sys
 from pathlib import Path
 

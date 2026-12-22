@@ -1,4 +1,11 @@
 """Uji otomatis tampilan dasar aplikasi. Jalankan: python tests/cek_app.py"""
+import logging
+
+logging.disable(logging.WARNING)
+
+import streamlit as st
+# Import modul aplikasi lainnya di bawah sini
+
 import sys
 from pathlib import Path
 
